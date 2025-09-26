@@ -4,7 +4,10 @@
 
 export const environment = {
   production: false,
-  mfe1URL: 'http://localhost:5000',
+  // For local development, use localhost
+  // mfe1URL: 'http://localhost:5000',
+  // For testing with CloudFront S3, using the actual URL:
+  mfe1URL: 'https://ddc27cjwe0yne.cloudfront.net/dummytest',
 };
 
 /*

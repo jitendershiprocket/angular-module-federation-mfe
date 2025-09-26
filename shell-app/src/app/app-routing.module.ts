@@ -8,14 +8,16 @@ import { environment } from 'src/environments/environment';
 
 function loadMFE(url: string) {
   return loadRemoteModule({
-    type: 'module',
+    type: 'script',
+    remoteName: 'mfe1',
     remoteEntry: `${url}/remoteEntry.js`,
     exposedModule: './Module'
   })
   .then(m => m.Mfe1Module)
-  .catch(
-    () => import('./error-page/error-page.module').then(m => m.ErrorPageModule)
-  );
+  .catch((error) => {
+    console.error('Failed to load MFE from:', url, error);
+    return import('./error-page/error-page.module').then(m => m.ErrorPageModule);
+  });
 }
 
 const routes: Routes = [

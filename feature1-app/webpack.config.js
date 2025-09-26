@@ -9,9 +9,11 @@ sharedMappings.register(
   [/* mapped paths to share */]);
 
 module.exports = {
+  mode: 'production',
   output: {
     uniqueName: "mfe1",
-    publicPath: "auto"
+    publicPath: "auto",
+    scriptType: "text/javascript"
   },
   optimization: {
     runtimeChunk: false
@@ -22,11 +24,13 @@ module.exports = {
     }
   },
   experiments: {
-    outputModule: true
+    outputModule: false
   },
+  target: 'web',
   plugins: [
     new ModuleFederationPlugin({
-        library: { type: "module" },
+        library: { type: "var", name: "mfe1" },
+        runtime: false,
 
         // For remotes (please adjust)
         name: "mfe1",
